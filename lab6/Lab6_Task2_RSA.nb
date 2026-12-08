@@ -1,0 +1,145 @@
+Notebook[{Cell[
+BoxData[RowBox[{"(*"," ",RowBox[{RowBox[{RowBox[{"===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","\n","   ",RowBox[
+{RowBox[{"Lab"," ","6"}]," ","-"," ",RowBox[{"Task"," ","2"}]}]}],":"," ",RowBox[
+{"RSA"," ","signature"," ","of"," ","message"," ","m"," ",RowBox[{"(",RowBox[{"from"," ","Lab"," ","2"}],")"}],"\n","   ","Run"," ","in"," ","Wolfram"," ","Mathematica"," ",RowBox[
+{RowBox[{"(",RowBox[{"or"," ",RowBox[{"wolframalpha",".","com"}]," ","with"," ","the"," ","steps"}],")"}],".","\n","   ","Set"}]," ","k"," ","and"," ","the"," ","message"," ","m"," ","below"}]}],","," ",RowBox[
+{RowBox[{"then"," ","Evaluate"," ",RowBox[{"Notebook","."}]}],"\n","   ","===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","===","==="}]}]," ","*)"}]],
+"Input",CellLabel -> "In[5]:= ",ExpressionUUID -> "5fb6226f-980b-4da2-87e5-e407f7036888"],Cell[
+BoxData[
+{RowBox[{RowBox[{"(*"," ",RowBox[{"--",RowBox[{"--"," ",RowBox[{"INPUT",":"," ",RowBox[
+{"fill"," ","these"," ",RowBox[{RowBox[{"in"," ","--"}],"--"}]}]}]}]}]," ","*)"}],"\n",RowBox[
+{RowBox[{"k"," ","="," ","10"}],";"}],"                       ",RowBox[{"(*"," ",RowBox[
+{"your"," ","number"," ","in"," ","the"," ","group"," ","list"}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{RowBox[{"msg"," ","="," ","\"Vigenere was born in the village of Saint-Pourcain, about halfway between Paris and Marseilles, on April 5, 1523. At 24, he entered the service of the Duke of Nevers, to whose house he remained attached the rest of his life, except for periods at court and as a diplomat. In 1549, at 26, he went to Rome on a two-year diplomatic mission. It was here that he was first thrown into contact with cryptology, and he seems to have steeped himself in it. He read the books of Trithemius, Belaso, and other writers, and the unpublished manuscript of Alberti. He evidently conversed with the experts of the papal curia, for he tells anecdotes that he could have heard only in the shoptalk of these cryptologists. At 47, Vigenere quit the court, turned over his annuity of 1,000 livres a year to the poor of Paris, married the much younger Marie Vare, and devoted himself to his writing. His Traicte des Chiffres, which was written in 1585 despite the distraction of a year-old baby daughter, appeared, elegantly rubricated, in 1586, and was reprinted the following year. His autokey system used the plaintext as the key. It provided a priming key. This consisted of a single letter, known to both encipherer and decipherer, with which the decipherer could decipher the first cryptogram letter and so get a start on his work. With this, he would get the first plaintext letter, then use this as the key to decipher the second cryptogram letter, use that plaintext as the key to decipher the third cryptogram letter, and so on. The system works well and affords fair guarantees of security; it has been embodied in a number of modern cipher machines. In spite of Vigenere's clear exposition of his technique, it was entirely forgotten and only entered the stream of cryptology late in the 19th century after it had been reinvented. Writers on cryptology then added insult to injury by degrading Vigenere's system into one much more elementary. The cipher now universally called the Vigenere employs only standard alphabets and a short repeating keyword - a system far more susceptible to solution than Vigenere's autokey. Its tableau consists of a modern tabula recta: 26 standard horizontal alphabets, each slid one space to the left of the one above. These are the cipher alphabets. A normal alphabet for the plaintext stands at the top. Another normal alphabet, which merely repeats the initial letters of the horizontal ciphertext alphabets, runs down the left side. This is the key alphabet. Both correspondents must know the keyword. The encipherer repeats this above the plaintext letters until each one has a key letter. He seeks the plaintext letter in the top alphabet and the key letter in the side. Then he traces down from the top and in from the side. The ciphertext letter stands at the intersection of the column and the row. The encipherer repeats this process with all the letters of the plaintext. To decipher, the clerk begins with the key letter, runs in along the ciphertext alphabet until he strikes the cipher letter, then follows the column of letters upward until he emerges at the plaintext letter at the top.\""}],";"}],"             ",RowBox[
+{"(*"," ",RowBox[{RowBox[{"message"," ","m"," ","from"," ","Lab"," ","2"}],","," ",RowBox[
+{"exactly"," ","as"," ","written"}]}]," ","*)"}]}]}],"Input",CellLabel -> "In[6]:= ",
+ExpressionUUID -> "1a8ff83e-c868-44f6-b3b5-f146064be5c7"],Cell[
+CellGroupData[{Cell[
+BoxData[
+{RowBox[{RowBox[{"(*"," ",RowBox[{RowBox[{RowBox[{"--",RowBox[{"--"," ","1."}]}]," ","Choose"," ","the"," ","hash"," ",RowBox[
+{"algorithm",":"," ","i"}]}]," ","="," ",RowBox[{RowBox[{"(",RowBox[{"k"," ","mod"," ","24"}],")"}]," ","+"," ",RowBox[
+{RowBox[{"1"," ","--"}],"--"}]}]}]," ","*)"}],"\n",RowBox[{RowBox[{"hashList"," ","="," ",RowBox[
+{"{",RowBox[{"\"MD4\"",","," ","\"MD5\"",","," ","\"MD2\"",","," ","\"MD6-128\"",","," ","\"MD6-256\"",","," ","\"MD6-512\"",","," ","\"SHA-1\"",",","\n","  ","\"SHA-224\"",","," ","\"SHA-256\"",","," ","\"SHA-384\"",","," ","\"SHA-512\"",","," ","\"SHA3-224\"",","," ","\"SHA3-256\"",",","\n","  ","\"SHA3-384\"",","," ","\"SHA3-512\"",","," ","\"RipeMD-128\"",","," ","\"RipeMD-160\"",","," ","\"RipeMD-256\"",",","\n","  ","\"RipeMD-320\"",","," ","\"Whirlpool\"",","," ","\"NTLM\"",","," ","\"Haval192,3\"",","," ","\"Haval224,4\"",","," ","\"Haval256,4\""}],"}"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"i"," ","="," ",RowBox[{RowBox[{"Mod","[",RowBox[{"k",","," ","24"}],"]"}]," ","+"," ","1"}]}],";"}],"\n",RowBox[
+{RowBox[{"hashName"," ","="," ",RowBox[{"hashList","[",RowBox[{"[","i","]"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"Print","[",RowBox[{"\"k = \"",","," ","k",","," ","\",  i = \"",","," ","i",","," ","\",  hash = \"",","," ","hashName"}],"]"}],";"}]}],
+"Input",CellLabel -> "In[8]:= ",ExpressionUUID -> "f856183e-f167-4c40-8a5c-c1fd6db32407"],Cell[
+BoxData[
+InterpretationBox[RowBox[{"\"k = \"","\[InvisibleSpace]","10","\[InvisibleSpace]","\",  i = \"","\[InvisibleSpace]","11","\[InvisibleSpace]","\",  hash = \"","\[InvisibleSpace]","\"SHA-512\""}],
+SequenceForm["k = ",10,",  i = ",11,",  hash = ","SHA-512"],Editable -> False],StandardForm],
+"Print",ExpressionUUID -> "06563c4e-cc4a-47c1-b298-137388dd925c"]},Open],ExpressionUUID -> "9bf342be-cfa2-448d-8fe4-b1e632a6a200"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"(*"," ",RowBox[{RowBox[{RowBox[{"Wolfram","'"}],"s"," ","built"}],"-",RowBox[
+{"in"," ","name"," ","for"," ","the"," ","same"," ","function"," ",RowBox[{RowBox[
+{"(",RowBox[{"check"," ",RowBox[{"with"," ","?","Hash"}]}],")"}],".","\n","   ","Algorithms"}]," ","with"," ","no"," ","built"}],"-",RowBox[
+{"in"," ","method"," ",RowBox[{"(",RowBox[{"MD6",","," ",RowBox[{"RipeMD","-","320"}],","," ","NTLM",","," ","Haval",","," ","..."}],")"}],"\n","   ","must"," ","be"," ","computed"," ","with"," ",RowBox[
+{"OpenSSL","/","another"}]," ","tool"," ","and"," ","entered"," ",RowBox[{"manually","."}]}]}]," ","*)"}],"\n",RowBox[
+{RowBox[{"wolframMethod"," ","="," ",RowBox[{"Switch","[",RowBox[{"hashName",",","\n","   ","\"MD4\"",","," ","\"MD4\"",","," ","\"MD5\"",","," ","\"MD5\"",","," ","\"MD2\"",","," ","\"MD2\"",","," ","\"SHA-1\"",","," ","\"SHA\"",",","\n","   ","\"SHA-224\"",","," ","\"SHA224\"",","," ","\"SHA-256\"",","," ","\"SHA256\"",","," ","\"SHA-384\"",","," ","\"SHA384\"",",","\n","   ","\"SHA-512\"",","," ","\"SHA512\"",","," ","\"SHA3-224\"",","," ","\"SHA3-224\"",","," ","\"SHA3-256\"",","," ","\"SHA3-256\"",",","\n","   ","\"SHA3-384\"",","," ","\"SHA3-384\"",","," ","\"SHA3-512\"",","," ","\"SHA3-512\"",",","\n","   ","\"RipeMD-160\"",","," ","\"RIPEMD160\"",","," ","\"Whirlpool\"",","," ","\"Whirlpool\"",","," ","_",","," ","None"}],"]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"Print","[",RowBox[{"\"Wolfram method: \"",","," ","wolframMethod"}],"]"}],";"}]}],
+"Input",CellLabel -> "In[12]:= ",ExpressionUUID -> "d91d9838-fbd2-4461-b57d-47403df0776f"],Cell[
+BoxData[
+InterpretationBox[RowBox[{"\"Wolfram method: \"","\[InvisibleSpace]","\"SHA512\""}],
+SequenceForm["Wolfram method: ","SHA512"],Editable -> False],StandardForm],"Print",
+ExpressionUUID -> "414cc236-2123-453e-8444-deb69bfbfb09"]},Open],ExpressionUUID -> "c59ece8c-b5fc-4218-9255-05baf83b01c0"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"(*"," ",RowBox[{RowBox[{"--",RowBox[{"--"," ","2."}]}]," ","Hash"," ","of"," ","m"," ","as"," ","a"," ","decimal"," ",RowBox[
+{RowBox[{"number"," ","--"}],"--"}]}]," ","*)"}],"\n",RowBox[{RowBox[{"hexHash"," ","="," ",RowBox[
+{"If","[",RowBox[{RowBox[{"wolframMethod"," ","==="," ","None"}],",","\n","   ",RowBox[
+{RowBox[{"Print","[","\"No built-in method: compute the hex hash with OpenSSL and paste it here\"","]"}],";"," ","\"PASTE_HEX_HERE\""}],",","\n","   ",RowBox[
+{"Hash","[",RowBox[{RowBox[{"ByteArray","[",RowBox[{"ToCharacterCode","[",RowBox[
+{"msg",","," ","\"UTF-8\""}],"]"}],"]"}],","," ","wolframMethod",","," ","\"HexString\""}],"]"}]}],"]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"H"," ","="," ",RowBox[{"FromDigits","[",RowBox[{"hexHash",","," ","16"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"Print","[",RowBox[{"\"hex hash = \"",","," ","hexHash"}],"]"}],";"}],"\n",RowBox[
+{RowBox[{"Print","[",RowBox[{"\"H (decimal) = \"",","," ","H"}],"]"}],";"}]}],"Input",
+CellLabel -> "In[14]:= ",ExpressionUUID -> "362e1479-3f79-4d4f-8021-414d9d755f5e"],Cell[
+BoxData[
+InterpretationBox[RowBox[{"\"hex hash = \"","\[InvisibleSpace]","\"018e889a735e1607aac2254969f610af99f908075a0343b5c8e075f11dd2ed9545ec1c4456824ead10d900c8924e896f52d988821170e293a2b4dfbe59d26fdc\""}],
+SequenceForm["hex hash = ","018e889a735e1607aac2254969f610af99f908075a0343b5c8e075f11dd2ed9545ec1c4456824ead10d900c8924e896f52d988821170e293a2b4dfbe59d26fdc"],
+Editable -> False],StandardForm],"Print",ExpressionUUID -> "b4f61ff7-2a54-4013-8cf7-1f94fc25edfb"],Cell[
+BoxData[
+InterpretationBox[RowBox[{"\"H (decimal) = \"","\[InvisibleSpace]","81534760325050765628288561649466229679487171556240388767873179410137677599653581596263802689328881891760439390335720805999096320568187488818178492100572"}],
+SequenceForm["H (decimal) = ",81534760325050765628288561649466229679487171556240388767873179410137677599653581596263802689328881891760439390335720805999096320568187488818178492100572],
+Editable -> False],StandardForm],"Print",ExpressionUUID -> "c648c0c6-9bbb-49e3-b68e-a7f049077f3e"]},
+Open],ExpressionUUID -> "1a94ff23-d59b-4e0f-bd13-2e8e1452647b"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"(*"," ",RowBox[{RowBox[{RowBox[{"--",RowBox[{"--"," ","3."}]}]," ","RSA"," ","key"," ","generation"}],","," ",RowBox[
+{"n"," ",">="," ",RowBox[{"3072"," ",RowBox[{RowBox[{"bits"," ","--"}],"--"}]}]}]}]," ","*)"}],"\n",RowBox[
+{RowBox[{"SeedRandom","[","k","]"}],";"}],"                              ",RowBox[
+{"(*"," ",RowBox[{"reproducible"," ","for"," ","the"," ","report"}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{RowBox[{"p"," ","="," ",RowBox[{"RandomPrime","[",RowBox[{"{",RowBox[{RowBox[
+{"2","^","1536"}],","," ",RowBox[{"2","^","1537"}]}],"}"}],"]"}]}],";"}],"          ",RowBox[
+{"(*"," ",RowBox[{"p",","," ",RowBox[{"q"," ","are"," ","1537"," ","bits"}],","," ",RowBox[
+{RowBox[{"so"," ","n"}]," ",">="," ",RowBox[{"3072"," ","bits"}]}]}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{"q"," ","="," ",RowBox[{"RandomPrime","[",RowBox[{"{",RowBox[{RowBox[{"2","^","1536"}],","," ",RowBox[
+{"2","^","1537"}]}],"}"}],"]"}]}],";"}],"\n",RowBox[{RowBox[{"n"," ","="," ",RowBox[
+{"p"," ","q"}]}],";"}],"\n",RowBox[{RowBox[{RowBox[{"phi"," ","="," ",RowBox[{RowBox[
+{"(",RowBox[{"p"," ","-"," ","1"}],")"}]," ",RowBox[{"(",RowBox[{"q"," ","-"," ","1"}],")"}]}]}],";"}],"                      ",RowBox[
+{"(*"," ",RowBox[{"Euler"," ","totient"," ","of"," ","n"}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{"e"," ","="," ","65537"}],";"}],"\n",RowBox[{RowBox[{"GCD","[",RowBox[{"e",","," ","phi"}],"]"}]," ","=="," ","1","                            ",RowBox[
+{"(*"," ",RowBox[{"must"," ","be"," ","True"}]," ","*)"}]}],"\n",RowBox[{RowBox[{RowBox[
+{"d"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"e",","," ",RowBox[{"-","1"}],","," ","phi"}],"]"}]}],";"}],"                   ",RowBox[
+{"(*"," ",RowBox[{RowBox[{"e"," ","d"}]," ","=="," ",RowBox[{"1"," ","mod"," ","phi"}]}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{"Print","[",RowBox[{"\"bit length of n = \"",","," ",RowBox[{"IntegerLength","[",RowBox[
+{"n",","," ","2"}],"]"}]}],"]"}],";"}],"\n",RowBox[{RowBox[{"Print","[",RowBox[{"\"n = \"",","," ","n"}],"]"}],";"}],"\n",RowBox[
+{RowBox[{"Print","[",RowBox[{"\"e = \"",","," ","e"}],"]"}],";"}],"\n",RowBox[{RowBox[
+{"Print","[",RowBox[{"\"d = \"",","," ","d"}],"]"}],";"}]}],"Input",CellLabel -> "In[18]:= ",
+ExpressionUUID -> "31aa57a9-3528-4246-bb8f-3331e657b507"],Cell[
+BoxData["True",StandardForm],
+"Output",CellLabel -> "Out[24]= ",ExpressionUUID -> "7bcc4f89-598b-4d03-b3d8-c30e0bd40092"],Cell[
+BoxData[
+InterpretationBox[RowBox[{"\"bit length of n = \"","\[InvisibleSpace]","3073"}],SequenceForm[
+"bit length of n = ",3073],Editable -> False],StandardForm],"Print",ExpressionUUID -> "3c2cb4a4-596e-45e9-9acf-6916f8cdfc94"],Cell[
+BoxData[
+InterpretationBox[RowBox[{"\"n = \"","\[InvisibleSpace]","7800051418235698122144107894463831154086948095883764445591793523621688614920067033054620392853907049919309444476591207883707787414211750622389188099143061351591938263803265506247977227023831284320613832651406846421469272797744198687766627589538486871896142738878838362727376033913327748308976260225076451315747715228678747122124888166116105364363708490050287118237115362624899970271307731139991014749940523812392488511849505935053585842091825654159915357996719176347209849087056245402412988766370244693502494201658623440922455800024382636220727560837723580933669767319237290576325792209023264217609730893763926661579738448389472601756741974026251325331504894896460816606042636890921033699931528799624317321853861290609334664773453353123640749715318223877910774696644299648686468407312189883318703276239715992895545156027392427346868415132223298719970888365261950351736035127251159326285197209824917813053794936117176485129113"}],
+SequenceForm["n = ",7800051418235698122144107894463831154086948095883764445591793523621688614920067033054620392853907049919309444476591207883707787414211750622389188099143061351591938263803265506247977227023831284320613832651406846421469272797744198687766627589538486871896142738878838362727376033913327748308976260225076451315747715228678747122124888166116105364363708490050287118237115362624899970271307731139991014749940523812392488511849505935053585842091825654159915357996719176347209849087056245402412988766370244693502494201658623440922455800024382636220727560837723580933669767319237290576325792209023264217609730893763926661579738448389472601756741974026251325331504894896460816606042636890921033699931528799624317321853861290609334664773453353123640749715318223877910774696644299648686468407312189883318703276239715992895545156027392427346868415132223298719970888365261950351736035127251159326285197209824917813053794936117176485129113],
+Editable -> False],StandardForm],"Print",ExpressionUUID -> "d0a6ab0f-25db-430c-b122-33cb8c9d069c"],Cell[
+BoxData[
+InterpretationBox[RowBox[{"\"e = \"","\[InvisibleSpace]","65537"}],SequenceForm["e = ",
+65537],Editable -> False],StandardForm],"Print",ExpressionUUID -> "32ab8f9a-48ca-4920-bcc8-be622051532e"],Cell[
+BoxData[
+InterpretationBox[RowBox[{"\"d = \"","\[InvisibleSpace]","887989740626768751839681233510759483049921719690995415239641293921623186229437113899332022385568465133405065310280406518765640812021207430819929694793877973423065617685218486383510964658510539272717698481958992342502437468055746622662416779003412584512826662416268871390343662191240647727745729550319596613619691217498087069566409670985737249546326945759879033052582781032765898319944870562208721196412808767021077510214217370057140301933977924007615980072531878679926464031036951749546019722037410589293116659417137660157194840870879865854967235310413630378512994940795993217354954370169022124825264540478869889932651638792152896680955239278609376460890036212344309217955070553775300237281332553903546483625176388241568888887206289816645751025311998412479434878023405437397031900768065037982764242120720464165409346706552881623473007127812644551220643159501418314425975116467952181957031554187594759503151438763518564493317"}],
+SequenceForm["d = ",887989740626768751839681233510759483049921719690995415239641293921623186229437113899332022385568465133405065310280406518765640812021207430819929694793877973423065617685218486383510964658510539272717698481958992342502437468055746622662416779003412584512826662416268871390343662191240647727745729550319596613619691217498087069566409670985737249546326945759879033052582781032765898319944870562208721196412808767021077510214217370057140301933977924007615980072531878679926464031036951749546019722037410589293116659417137660157194840870879865854967235310413630378512994940795993217354954370169022124825264540478869889932651638792152896680955239278609376460890036212344309217955070553775300237281332553903546483625176388241568888887206289816645751025311998412479434878023405437397031900768065037982764242120720464165409346706552881623473007127812644551220643159501418314425975116467952181957031554187594759503151438763518564493317],
+Editable -> False],StandardForm],"Print",ExpressionUUID -> "ef4997f1-6eee-423f-8f20-825b88735c47"]},
+Open],ExpressionUUID -> "1a6f1bec-7794-40a1-9b10-9a5d726826b2"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"(*"," ",RowBox[{RowBox[{RowBox[{RowBox[{"--",RowBox[
+{"--"," ","4."}]}]," ","Check"," ","H"}]," ","<"," ","n"}],","," ",RowBox[{"then"," ","sign"," ","and"," ",RowBox[
+{RowBox[{"verify"," ","--"}],"--"}]}]}]," ","*)"}],"\n",RowBox[{"H"," ","<"," ","n","                                       ",RowBox[
+{"(*"," ",RowBox[{"must"," ","be"," ","True"}]," ","*)"}]}]}],"\n",RowBox[{RowBox[
+{RowBox[{"s"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"H",","," ","d",","," ","n"}],"]"}]}],";"}],"                      ",RowBox[
+{"(*"," ",RowBox[{RowBox[{"signature",":"," ","s"}]," ","="," ",RowBox[{RowBox[{"H","^","d"}]," ","mod"," ","n"}]}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{RowBox[{"v"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"s",","," ","e",","," ","n"}],"]"}]}],";"}],"                      ",RowBox[
+{"(*"," ",RowBox[{RowBox[{"verification",":"," ","v"}]," ","="," ",RowBox[{RowBox[
+{"s","^","e"}]," ","mod"," ","n"}]}]," ","*)"}]}],"\n",RowBox[{RowBox[{"Print","[",RowBox[
+{"\"signature s = \"",","," ","s"}],"]"}],";"}],"\n",RowBox[{RowBox[{"Print","[",RowBox[
+{"\"valid: \"",","," ",RowBox[{"v"," ","=="," ","H"}]}],"]"}],";"}]}],"Input",CellLabel -> "In[30]:= ",
+ExpressionUUID -> "602bc024-58c9-4a5c-a40b-e41e379d9186"],Cell[
+BoxData["True",StandardForm],
+"Output",CellLabel -> "Out[30]= ",ExpressionUUID -> "86ac1052-8d83-42bd-a9c9-51c6ebd925f4"],Cell[
+BoxData[
+InterpretationBox[RowBox[{"\"signature s = \"","\[InvisibleSpace]","3203790939142897725198528077446638970633107144406301672393164896313203301917381690432601501092590215823971968963753930596389102708682081509578605550444488043338420797554631880618084463819354664888295437672193710353710034623425411758226276074172328320387070476852631493618760799644454778551991847710644285799679536825660104369633297961735931610934665627354754681023374514992718963572536736042265556097182264429827065112206502684610578012124348989255336266152350952501126302703560106948229409991104913380927378544391236980919122531992690867190313959878174796169786669528326309698559670945446752869614112874278269678823712177519094693250523644824951779077024864166465353452524146043730168336228115848420549394950969299811528144218231972158649562330746174773171485608934167492796621018568844019294704020587058206717234580237075489329171629381626034181245845837136566749056395501103976519224410097087246068978984693950807643789303"}],
+SequenceForm["signature s = ",3203790939142897725198528077446638970633107144406301672393164896313203301917381690432601501092590215823971968963753930596389102708682081509578605550444488043338420797554631880618084463819354664888295437672193710353710034623425411758226276074172328320387070476852631493618760799644454778551991847710644285799679536825660104369633297961735931610934665627354754681023374514992718963572536736042265556097182264429827065112206502684610578012124348989255336266152350952501126302703560106948229409991104913380927378544391236980919122531992690867190313959878174796169786669528326309698559670945446752869614112874278269678823712177519094693250523644824951779077024864166465353452524146043730168336228115848420549394950969299811528144218231972158649562330746174773171485608934167492796621018568844019294704020587058206717234580237075489329171629381626034181245845837136566749056395501103976519224410097087246068978984693950807643789303],
+Editable -> False],StandardForm],"Print",ExpressionUUID -> "bceb9ea0-5d8d-4ea8-ae6d-2a0aadcb76a1"],Cell[
+BoxData[
+InterpretationBox[RowBox[{"\"valid: \"","\[InvisibleSpace]","True"}],SequenceForm[
+"valid: ",True],Editable -> False],StandardForm],"Print",ExpressionUUID -> "e156c526-7690-4c25-8750-4f992d18981b"]},
+Open],ExpressionUUID -> "d2729da9-fcbf-43e1-9c7c-dc37916ec471"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"(*"," ",RowBox[{RowBox[{"--",RowBox[{"--"," ","5."}]}]," ","Tampering"," ",RowBox[
+{RowBox[{"test"," ","--"}],"--"}]}]," ","*)"}],"\n",RowBox[{RowBox[{"Hbad"," ","="," ",RowBox[
+{"FromDigits","[",RowBox[{RowBox[{"Hash","[",RowBox[{RowBox[{"ByteArray","[",RowBox[
+{"ToCharacterCode","[",RowBox[{RowBox[{"msg"," ","<>"," ","\"!\""}],","," ","\"UTF-8\""}],"]"}],"]"}],","," ","wolframMethod",","," ","\"HexString\""}],"]"}],","," ","16"}],"]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{RowBox[{"Print","[",RowBox[{"\"modified message accepted: \"",","," ",RowBox[
+{RowBox[{"PowerMod","[",RowBox[{"s",","," ","e",","," ","n"}],"]"}]," ","=="," ",RowBox[
+{"Mod","[",RowBox[{"Hbad",","," ","n"}],"]"}]}]}],"]"}],";"}],"\n"}]}],"Input",CellLabel -> "In[35]:= ",
+ExpressionUUID -> "549157d9-2fe3-4617-be12-cef43093bc75"],Cell[
+BoxData[InterpretationBox[
+RowBox[{"\"modified message accepted: \"","\[InvisibleSpace]","False"}],SequenceForm[
+"modified message accepted: ",False],Editable -> False],StandardForm],"Print",ExpressionUUID -> "8ba3ca62-71b5-48d5-b091-4fa699a75926"]},
+Open],ExpressionUUID -> "7a572b16-aa2b-4cd1-88d9-a5601a510fda"]},StyleDefinitions -> "Default.nb",
+FrontEndVersion -> "15. for Wolfram Cloud 1.77.1 (August 27, 2026)"]
